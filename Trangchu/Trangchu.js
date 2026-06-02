@@ -1,9 +1,9 @@
 // =====================
-// Trangchu.js – GỌN & KHÔNG CHỨA SEARCH
+// Trangchu.js – CLEAN & SEARCH-FREE
 // =====================
 
 // =====================
-// HÀM QUẢN LÝ GIỎ HÀNG CHUNG
+// SHARED CART MANAGEMENT FUNCTIONS
 // =====================
 function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
@@ -18,12 +18,12 @@ function updateCartCount() {
     const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
     const cartLink = document.getElementById("cartLink");
     if (cartLink) {
-        cartLink.textContent = `Giỏ hàng (${totalCount})`;
+        cartLink.textContent = `Shopping Cart (${totalCount})`;
     }
 }
 
 // =====================
-// LOAD DỮ LIỆU SÁCH VÀ RENDER
+// LOAD BOOK DATA AND RENDER
 // =====================
 async function loadBooks() {
     try {
@@ -36,7 +36,7 @@ async function loadBooks() {
         renderBooks("monthly-best", getBooks(data.sort((a, b) => b.sold - a.sold), data, 6));
 
     } catch (error) {
-        console.error("Không thể load dữ liệu sách:", error);
+        console.error("Unable to load book data:", error);
     }
 }
 
@@ -77,7 +77,7 @@ function renderBooks(sectionId, books) {
             <h3 class="title">${book.title}</h3>
 
             <div class="book-rating">
-                ${'⭐'.repeat(book.rating)} (${book.sold} đã bán)
+                ${'⭐'.repeat(book.rating)} (${book.sold} sold)
             </div>
 
             <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartFromHome({
@@ -87,7 +87,7 @@ function renderBooks(sectionId, books) {
                 price: ${book.price},
                 image: '${book.image}'
             })">
-                <span class="icon-cart">🛒</span> Thêm vào giỏ
+                <span class="icon-cart">🛒</span> Add to Cart
             </button>
 
         </div>
@@ -97,12 +97,12 @@ function renderBooks(sectionId, books) {
     });
 }
 
-// Chuyển đến trang chi tiết
+// Go to detail page
 function openDetail(id) {
     window.location.href = `../Chitiet/detail.html?id=${id}`;
 }
 
-// Thêm sách từ Trang Chủ
+// Add book from Home Page
 function addToCartFromHome(book) {
     let cart = getCart();
     const existingItemIndex = cart.findIndex(item => item.id === book.id);
@@ -124,7 +124,7 @@ function addToCartFromHome(book) {
     }
 
     saveCart(cart);
-    alert(`${book.title} đã được thêm vào giỏ hàng!`);
+    alert(`${book.title} has been added to cart!`);
     updateCartCount(); 
 }
 
@@ -138,11 +138,11 @@ function initTheme() {
     if (savedTheme === "dark") {
         document.body.classList.add("dark-mode");
         themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        themeToggle.title = "Chế độ sáng";
+        themeToggle.title = "Light Mode";
     } else {
         document.body.classList.remove("dark-mode");
         themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-        themeToggle.title = "Chế độ tối";
+        themeToggle.title = "Dark Mode";
     }
 }
 
@@ -151,28 +151,28 @@ function toggleTheme() {
     const themeToggle = document.getElementById("themeToggle");
     
     if (body.classList.contains("dark-mode")) {
-        // Chuyển sang sáng
+        // Switch to light
         body.classList.remove("dark-mode");
         localStorage.setItem("theme", "light");
         themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-        themeToggle.title = "Chế độ tối";
+        themeToggle.title = "Dark Mode";
     } else {
-        // Chuyển sang tối
+        // Switch to dark
         body.classList.add("dark-mode");
         localStorage.setItem("theme", "dark");
         themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        themeToggle.title = "Chế độ sáng";
+        themeToggle.title = "Light Mode";
     }
 }
 
 // =====================
-// KHỞI TẠO TRANG + MENU
+// INITIALIZE PAGE + MENU
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
-    // Khởi tạo theme
+    // Initialize theme
     initTheme();
     
-    // Thêm event listener cho nút theme toggle
+    // Add event listener for theme toggle button
     const themeToggle = document.getElementById("themeToggle");
     themeToggle.addEventListener("click", toggleTheme);
     
@@ -195,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
             overlay.classList.remove("active");
         };
 
-        // Đóng menu khi click vào các link
+        // Close menu when clicking on links
         const megaLinks = megaMenu.querySelectorAll("a");
         megaLinks.forEach(link => {
             link.addEventListener("click", () => {
@@ -287,8 +287,8 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.id = BTN_ID;
         btn.type = "button";
         btn.className = "back-to-top-btn";
-        btn.setAttribute("aria-label", "Lên đầu trang");
-        btn.title = "Lên đầu trang";
+        btn.setAttribute("aria-label", "Back to top");
+        btn.title = "Back to top";
         btn.textContent = "↑";
 
         btn.addEventListener("click", function () {

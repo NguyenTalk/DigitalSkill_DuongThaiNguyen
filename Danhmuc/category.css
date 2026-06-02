@@ -479,14 +479,14 @@ copyright {
     color: #0a4fff;
     font-weight: bold;
     position: relative;
-    z-index: 9999; /* đảm bảo không bị che */
+    z-index: 9999; /* ensure not blocked */
 }
 
 /* Menu trượt ẩn hoàn toàn */
 .side-menu {
     position: fixed;
     top: 0;
-    right: -300px;   /* ⬅ ẨN 100%, KHÔNG LÒI 1PX */
+    right: -300px;   /* ⬅ HIDDEN 100%, NO OVERLAP 1PX */
     width: 260px;
     height: 100%;
     background: white;
@@ -583,7 +583,7 @@ copyright {
 .mega-menu {
     position: fixed;
     top: 0;
-    right: -1200px;   /* ẨN HOÀN TOÀN KHÔNG LÒI 1PX */
+    right: -1200px;   /* HIDDEN COMPLETELY NO OVERLAP 1PX */
     width: 900px;
     height: 100%;
     background: white;

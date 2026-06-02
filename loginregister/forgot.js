@@ -1,9 +1,9 @@
-// forgot.js — Frontend-only OTP (demo) theo TÊN ĐĂNG NHẬP (không cần backend)
+// forgot.js — Frontend-only OTP (demo) by USERNAME (no backend needed)
 
 const stepEmail = document.getElementById("stepEmail");
 const stepOtp = document.getElementById("stepOtp");
 
-const usernameEl = document.getElementById("username"); // ✅ đổi từ email -> username
+const usernameEl = document.getElementById("username"); // ✅ changed from email -> username
 const otpEl = document.getElementById("otp");
 const newPassEl = document.getElementById("newPassword");
 const confirmPassEl = document.getElementById("confirmPassword");
@@ -14,7 +14,7 @@ const btnSendOtp = document.getElementById("btnSendOtp");
 const btnVerify = document.getElementById("btnVerify");
 const btnBack = document.getElementById("btnBack");
 
-// Tạo OTP 6 số
+// Generate 6-digit OTP
 function generateOtp() {
   return Math.floor(100000 + Math.random() * 900000).toString();
 }
@@ -23,7 +23,7 @@ btnSendOtp.addEventListener("click", () => {
   const username = (usernameEl?.value || "").trim();
 
   if (!username) {
-    alert("Vui lòng nhập tên đăng nhập!");
+    alert("Please enter username!");
     return;
   }
 
@@ -32,29 +32,29 @@ btnSendOtp.addEventListener("click", () => {
   const users = usersJson ? JSON.parse(usersJson) : {};
   
   if (!users[username]) {
-    alert(`❌ Tên đăng nhập "${username}" không tồn tại!`);
+    alert(`❌ Username "${username}" does not exist!`);
     return;
   }
 
   const otp = generateOtp();
-  const expiresAt = Date.now() + 2 * 60 * 1000; // 2 phút
+  const expiresAt = Date.now() + 2 * 60 * 1000; // 2 minutes
 
-  // Lưu OTP demo vào localStorage
+  // Save OTP demo to localStorage
   localStorage.setItem("reset_user", username);
   localStorage.setItem("reset_otp", otp);
   localStorage.setItem("reset_otp_exp", String(expiresAt));
 
-  // Chuyển bước
+  // Switch step
   stepEmail.style.display = "none";
   stepOtp.style.display = "block";
 
-  // Demo: hiện OTP cho bạn test
+  // Demo: show OTP for testing
   if (demoOtpEl) {
     demoOtpEl.style.display = "block";
-    demoOtpEl.textContent = `OTP demo của bạn là: ${otp} (hết hạn sau 2 phút)`;
+    demoOtpEl.textContent = `Your demo OTP is: ${otp} (expires in 2 minutes)`;
   }
 
-  alert("✅ OTP đã được tạo (demo). Vui lòng dùng OTP hiển thị trên màn hình.");
+  alert("✅ OTP created (demo). Please use the OTP displayed on screen.");
 });
 
 btnBack.addEventListener("click", () => {
@@ -72,38 +72,38 @@ btnVerify.addEventListener("click", () => {
   const username = localStorage.getItem("reset_user") || "";
 
   if (!savedOtp || !exp || !username) {
-    alert("Bạn chưa yêu cầu OTP. Vui lòng nhập tên đăng nhập trước.");
+    alert("You have not requested OTP. Please enter username first.");
     stepOtp.style.display = "none";
     stepEmail.style.display = "block";
     return;
   }
 
   if (Date.now() > exp) {
-    alert("OTP đã hết hạn. Vui lòng yêu cầu OTP mới.");
+    alert("OTP has expired. Please request a new OTP.");
     return;
   }
 
   if (!/^\d{6}$/.test(otpInput)) {
-    alert("OTP phải gồm 6 chữ số.");
+    alert("OTP must be 6 digits.");
     return;
   }
 
   if (otpInput !== savedOtp) {
-    alert("OTP không đúng.");
+    alert("OTP is incorrect.");
     return;
   }
 
   if (newPass.length < 6) {
-    alert("Mật khẩu mới phải từ 6 ký tự trở lên.");
+    alert("New password must be 6 characters or more.");
     return;
   }
 
   if (newPass !== confirmPass) {
-    alert("Mật khẩu nhập lại không khớp.");
+    alert("Re-entered password does not match.");
     return;
   }
 
-  // ✅ Cập nhật mật khẩu trong demo_users
+  // ✅ Update password in demo_users
   const demoUsers = JSON.parse(localStorage.getItem("demo_users")) || {};
   
   if (demoUsers[username]) {
@@ -112,11 +112,11 @@ btnVerify.addEventListener("click", () => {
     localStorage.setItem("demo_users", JSON.stringify(demoUsers));
   }
 
-  // Xoá OTP sau khi dùng
+  // Delete OTP after use
   localStorage.removeItem("reset_user");
   localStorage.removeItem("reset_otp");
   localStorage.removeItem("reset_otp_exp");
 
-  alert("✅ Đổi mật khẩu thành công! Giờ bạn có thể đăng nhập lại.");
+  alert("✅ Password changed successfully! Now you can login again.");
   window.location.href = "login.html";
 });

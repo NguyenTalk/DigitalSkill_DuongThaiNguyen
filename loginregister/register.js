@@ -41,22 +41,22 @@ function handleRegister() {
   
   // ✅ Validation
   if (!username || !email || !password || !confirmPassword) {
-    alert('❌ Vui lòng nhập đầy đủ thông tin!');
+    alert('❌ Please enter complete information!');
     return;
   }
   
   if (password.length < 6) {
-    alert('❌ Mật khẩu phải có ít nhất 6 ký tự!');
+    alert('❌ Password must be at least 6 characters!');
     return;
   }
   
   if (!email.includes('@')) {
-    alert('❌ Email không hợp lệ!');
+    alert('❌ Invalid email!');
     return;
   }
   
   if (password !== confirmPassword) {
-    alert('❌ Mật khẩu xác nhận không khớp!');
+    alert('❌ Password confirmation does not match!');
     return;
   }
   
@@ -73,14 +73,14 @@ function registerUser(username, email, password) {
     
     // Check if username exists
     if (users[username]) {
-      alert('❌ Tên đăng nhập này đã tồn tại!');
+      alert('❌ This username already exists!');
       return;
     }
     
     // Check if email exists
     const emailExists = Object.values(users).some(u => u.email === email);
     if (emailExists) {
-      alert('❌ Email này đã được đăng ký!');
+      alert('❌ This email is already registered!');
       return;
     }
     
@@ -95,11 +95,11 @@ function registerUser(username, email, password) {
     // Save to localStorage
     localStorage.setItem('demo_users', JSON.stringify(users));
     
-    alert('✅ Đăng ký thành công! Bây giờ hãy đăng nhập.');
+    alert('✅ Registration successful! Now please login.');
     window.location.href = 'login.html';
     
   } catch (error) {
     console.error('❌ Register error:', error);
-    alert('❌ Có lỗi xảy ra. Vui lòng thử lại!');
+    alert('❌ An error occurred. Please try again!');
   }
 }

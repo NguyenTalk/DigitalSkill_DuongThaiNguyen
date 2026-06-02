@@ -1,42 +1,42 @@
-# 🔐 Hướng Dẫn Đăng Nhập & Đăng Ký
+# 🔐 Login & Registration Guide
 
-## ✅ Tài Khoản Demo (Không cần Server)
+## ✅ Demo Account (No Server Required)
 
-Website hiện đang sử dụng **Demo Mode** - tất cả dữ liệu tài khoản được lưu trữ trên localStorage của trình duyệt.
+The website is currently using **Demo Mode** - all account data is stored in the browser's localStorage.
 
-### 📝 Tài Khoản Demo Mặc Định:
+### 📝 Default Demo Account:
 ```
-👤 Tên đăng nhập: admin
-🔑 Mật khẩu: 123456
+👤 Username: admin
+🔑 Password: 123456
 ```
 
-### 🚀 Cách Sử Dụng:
+### 🚀 How to Use:
 
-#### **Đăng Nhập:**
-1. Vào trang `loginregister/login.html`
-2. Nhập:
-   - Tên đăng nhập: `admin`
-   - Mật khẩu: `123456`
-3. Nhấn "Đăng nhập"
-4. Sẽ chuyển tới trang chủ
+#### **Login:**
+1. Go to `loginregister/login.html`
+2. Enter:
+   - Username: `admin`
+   - Password: `123456`
+3. Click "Login"
+4. Will redirect to home page
 
-#### **Đăng Ký Tài Khoản Mới:**
-1. Vào trang `loginregister/register.html`
-2. Nhập thông tin:
-   - Tên người dùng (unique)
+#### **Create New Account:**
+1. Go to `loginregister/register.html`
+2. Enter information:
+   - Username (unique)
    - Email (unique)
-   - Mật khẩu (tối thiểu 6 ký tự)
-   - Xác nhận mật khẩu
-3. Nhấn "Đăng ký"
-4. Sẽ được chuyển về login
+   - Password (minimum 6 characters)
+   - Confirm password
+3. Click "Register"
+4. Will redirect to login page
 
 ---
 
-## 💾 Dữ Liệu Lưu Trữ
+## 💾 Data Storage
 
-- **Vị trí:** Browser's `localStorage`
+- **Location:** Browser's `localStorage`
 - **Key:** `demo_users` (JSON object)
-- **Cấu trúc:**
+- **Structure:**
 ```json
 {
   "admin": {
@@ -50,43 +50,43 @@ Website hiện đang sử dụng **Demo Mode** - tất cả dữ liệu tài kho
 
 ---
 
-## 🔄 Khi Server Khả Dụng
+## 🔄 When Server is Available
 
-Nếu bạn kết nối tới API server thực:
+If you connect to a real API server:
 
-1. **Sửa endpoint** trong `script.js` & `register.js`:
+1. **Update endpoint** in `script.js` & `register.js`:
    ```javascript
-   // Thay: https://banhngot.fitlhu.com/api/auth/login
-   // Bằng: https://your-actual-server.com/api/auth/login
+   // Replace: https://banhngot.fitlhu.com/api/auth/login
+   // With: https://your-actual-server.com/api/auth/login
    ```
 
-2. **Loại bỏ demo mode** (tùy chọn):
-   - Nếu server hoạt động, API sẽ được ưu tiên
-   - Demo mode sẽ là fallback
+2. **Remove demo mode** (optional):
+   - If server is active, API will be prioritized
+   - Demo mode will be fallback
 
 ---
 
 ## 🛠️ Troubleshooting
 
-| Vấn đề | Giải Pháp |
-|--------|---------|
-| Không thể đăng nhập | Kiểm tra username/password, dùng `admin/123456` |
-| Thông báo lỗi server | Đây là bình thường, dùng demo mode |
-| Muốn xóa tất cả tài khoản | Mở DevTools → Storage → localStorage → xóa `demo_users` |
-| Quên mật khẩu | Dùng trang Quên mật khẩu (forgot.html) - có OTP demo |
+| Issue | Solution |
+|--------|----------|
+| Cannot login | Check username/password, use `admin/123456` |
+| Server error message | This is normal, use demo mode |
+| Want to delete all accounts | Open DevTools → Storage → localStorage → delete `demo_users` |
+| Forgot password | Use Forgot Password page (forgot.html) - has demo OTP |
 
 ---
 
 ## 📱 Demo Mode Features
 
-✅ Tạo tài khoản bằng localStorage
+✅ Create account using localStorage
 ✅ Validation (email, password strength)
-✅ Phát hiện duplicate username/email
-✅ Lưu trữ token & user info
-✅ Auto logout (khi đóng browser)
-✅ Fallback API (nếu có server)
+✅ Detect duplicate username/email
+✅ Save token & user info
+✅ Auto logout (when closing browser)
+✅ Fallback API (if server available)
 
 ---
 
-**Phiên bản:** Demo 1.0
-**Cập nhật:** 2024-06-02
+**Version:** Demo 1.0
+**Updated:** 2024-06-02

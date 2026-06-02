@@ -1,29 +1,29 @@
 // =====================
-// LẤY LOẠI DANH MỤC / SEARCH TỪ URL
+// GET CATEGORY TYPE / SEARCH FROM URL
 // =====================
 const params = new URLSearchParams(window.location.search);
 const type = params.get("type");
 const searchKeyword = params.get("search");
 
 // =====================
-// TÊN HIỂN THỊ TRÊN GIAO DIỆN
+// DISPLAY NAME ON INTERFACE
 // =====================
 const CATEGORY_NAMES = {
-    "kinh-te": "📘 Sách Kinh Tế",
-    "ky-nang": "📙 Kỹ Năng Sống",
-    "phat-trien": "📗 Phát Triển Bản Thân",
-    "tam-ly": "📕 Sách Tâm Lý",
-    "van-hoc": "📔 Sách Văn Học",
-    "thieu-nhi": "🧒 Sách Thiếu Nhi",
+    "kinh-te": "📘 Economics Books",
+    "ky-nang": "📙 Life Skills",
+    "phat-trien": "📗 Personal Development",
+    "tam-ly": "📕 Psychology Books",
+    "van-hoc": "📔 Literature Books",
+    "thieu-nhi": "🧐 Children's Books",
 };
 
-// ===== FIX TIÊU ĐỀ =====
+// ===== FIX TITLE =====
 if (searchKeyword) {
     document.getElementById("category-title").textContent =
-        `🔍 Kết quả tìm kiếm: "${searchKeyword}"`;
+        `🔍 Search results: "${searchKeyword}"`;
 } else {
     document.getElementById("category-title").textContent =
-        CATEGORY_NAMES[type] || "Danh mục sách";
+        CATEGORY_NAMES[type] || "Book Categories";
 }
 
 // =====================
@@ -48,16 +48,16 @@ if (searchKeyword && searchKeyword.trim() !== "") {
 
         if (filtered.length === 0) {
             document.getElementById("category-grid").innerHTML =
-                "<p>Không có sách phù hợp.</p>";
+                "<p>No matching books found.</p>";
             return;
         }
 
         renderGrid(filtered);
     })
-    .catch(err => console.error("Lỗi:", err));
+    .catch(err => console.error("Error:", err));
 
 // =====================
-// HIỂN THỊ GRID
+// DISPLAY GRID
 // =====================
 function renderGrid(list) {
     const grid = document.getElementById("category-grid");
@@ -89,14 +89,14 @@ function renderGrid(list) {
 }
 
 // =====================
-// CHI TIẾT SÁCH
+// BOOK DETAILS
 // =====================
 function openDetail(id) {
     window.location.href = `../Chitiet/detail.html?id=${id}`;
 }
 
 // =========================
-// SEARCH – HEADER (KHÔNG ĐỤNG CODE CŨ)
+// SEARCH – HEADER (DON'T TOUCH OLD CODE)
 // =========================
 (function initCategorySearch() {
 
@@ -161,7 +161,7 @@ function openDetail(id) {
             }
         });
 
-        // ===== FIX NÚT TÌM KIẾM =====
+        // ===== FIX SEARCH BUTTON =====
         searchBtn.addEventListener("click", () => {
             const keyword = searchInput.value.trim();
             if (!keyword) return;
@@ -211,7 +211,7 @@ function openDetail(id) {
             overlay.classList.remove("active");
         };
 
-        // Đóng menu khi click vào các link
+        // Close menu when clicking links
         const megaLinks = megaMenu.querySelectorAll("a");
         megaLinks.forEach(link => {
             link.addEventListener("click", () => {

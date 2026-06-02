@@ -1,10 +1,10 @@
 // ===================================
-// HÀM TOÀN CỤC (Định dạng & LocalStorage)
+// GLOBAL FUNCTIONS (Format & LocalStorage)
 // ===================================
 
 /**
- * Định dạng tiền tệ: 120000 -> 120.000đ
- * @param {number} number - Số tiền cần định dạng
+ * Format currency: 120000 -> 120,000₫
+ * @param {number} number - Amount to format
  */
 function formatCurrency(number) {
     if (typeof number !== 'number' || isNaN(number)) {
@@ -15,54 +15,54 @@ function formatCurrency(number) {
 }
 
 /**
- * Lấy danh sách giỏ hàng từ LocalStorage
- * @returns {Array} Danh sách sản phẩm trong giỏ hàng
+ * Get cart list from LocalStorage
+ * @returns {Array} List of products in cart
  */
 function getCart() {
     return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
 /**
- * Lưu danh sách giỏ hàng vào LocalStorage
- * @param {Array} cart - Danh sách sản phẩm mới
+ * Save cart list to LocalStorage
+ * @param {Array} cart - New product list
  */
 function saveCart(cart) {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
 /**
- * Cập nhật số lượng sản phẩm trên icon Giỏ hàng (Header)
+ * Update product quantity on Cart icon (Header)
  */
 window.updateCartCount = function() {
     const cart = getCart();
-    // Tính tổng số lượng sản phẩm (ví dụ: 2 quyển A + 3 quyển B = 5 sản phẩm)
+    // Calculate total number of products (example: 2 copies A + 3 copies B = 5 products)
     const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
     const cartLink = document.getElementById("cartLink");
     if (cartLink) {
-        cartLink.textContent = `Giỏ hàng (${totalCount})`;
+        cartLink.textContent = `Shopping Cart (${totalCount})`;
     }
 }
 
 // ===================================
-// LOGIC XỬ LÝ GIỎ HÀNG
+// CART PROCESSING LOGIC
 // ===================================
 
 /**
- * Tạo HTML cho từng sản phẩm trong giỏ hàng
- * @param {Object} item - Thông tin sản phẩm
+ * Create HTML for each product in cart
+ * @param {Object} item - Product information
  */
 function createCartItemHTML(item) {
     const itemTotalPrice = item.price * item.quantity;
     
     // Lưu ý: Đường dẫn ảnh cần được điều chỉnh nếu bạn đang ở thư mục Giohang
-    // Nếu ảnh nằm trong thư mục Trangchu/images/, đường dẫn phải là ../Trangchu/images/
+    // If image is in Trangchu/images/ folder, path must be ../Trangchu/images/
     return `
         <div class="cart-item" data-id="${item.id}">
             <img src="../Trangchu/${item.image}" class="item-image item-image-link" alt="${item.title}">
             
             <div class="item-info">
                 <h4 class="item-title">${item.title}</h4>
-                <p class="item-price">Giá: ${formatCurrency(item.price)}</p>
+                <p class="item-price">Price: ${formatCurrency(item.price)}</p>
             </div>
             
             <div class="item-quantity-control">
@@ -87,8 +87,8 @@ function createCartItemHTML(item) {
 }
 
 /**
- * Cập nhật tổng tiền tạm tính và thành tiền
- * @param {Array} cart - Danh sách sản phẩm
+ * Update subtotal and total
+ * @param {Array} cart - List of products
  */
 function updateSummary(cart) {
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
@@ -111,7 +111,7 @@ function renderCart() {
     if (!listContainer) return;
 
     if (cart.length === 0) {
-        listContainer.innerHTML = '<p class="empty-cart-message">Giỏ hàng của bạn đang trống! Vui lòng quay lại trang chủ để mua sắm.</p>';
+        listContainer.innerHTML = '<p class="empty-cart-message">Your cart is empty! Please go back to home page to shop.</p>';
         updateSummary([]);
         updateCartCount();
         return;
@@ -122,14 +122,14 @@ function renderCart() {
     
     updateSummary(cart);
     updateCartCount();
-    attachEventListeners(); // Gắn lại sự kiện sau khi render
+    attachEventListeners(); // Attach event listeners after rendering
 }
 
 /**
- * Cập nhật số lượng sản phẩm (Logic đã được sửa lỗi đồng bộ)
- * @param {number} id - ID sản phẩm
- * @param {number} action - 1 (tăng), -1 (giảm), 0 (cập nhật trực tiếp)
- * @param {number} newQuantity - Số lượng mới (chỉ dùng khi action = 0)
+ * Update product quantity (Logic has been fixed for sync)
+ * @param {number} id - Product ID
+ * @param {number} action - 1 (increase), -1 (decrease), 0 (update directly)
+ * @param {number} newQuantity - New quantity (only used when action = 0)
  */
 function updateQuantity(id, action, newQuantity = 0) {
     let cart = getCart();
@@ -148,33 +148,33 @@ function updateQuantity(id, action, newQuantity = 0) {
             currentQuantity = Math.max(1, newQuantity || 1);
         }
 
-        // Chỉ cập nhật và render lại nếu số lượng thay đổi
+        // Only update and re-render if quantity changes
         if (cart[itemIndex].quantity !== currentQuantity) {
             cart[itemIndex].quantity = currentQuantity;
             saveCart(cart);
-            renderCart(); // Gọi renderCart để cập nhật toàn bộ DOM và Summary
+            renderCart(); // Call renderCart to update all DOM and Summary
             return; 
         }
     }
 }
 
 /**
- * Xóa sản phẩm khỏi giỏ hàng
- * @param {number} id - ID sản phẩm
+ * Remove product from cart
+ * @param {number} id - Product ID
  */
 function removeItem(id) {
-    if (confirm("Bạn có chắc chắn muốn xóa sản phẩm này khỏi giỏ hàng?")) {
+    if (confirm("Are you sure you want to remove this product from your cart?")) {
         let cart = getCart();
         const newCart = cart.filter(item => item.id !== id);
         
         saveCart(newCart);
-        renderCart(); // Render lại giỏ hàng
+        renderCart(); // Re-render cart
     }
 }
 
 /**
- * Gắn lại các sự kiện click/change cho các nút/input
- * Hàm này phải được gọi sau mỗi lần renderCart()
+ * Reattach click/change event listeners for buttons/inputs
+ * This function must be called after each renderCart()
  */
 function attachEventListeners() {
     // 1. Sự kiện tăng/giảm số lượng
@@ -206,7 +206,7 @@ function attachEventListeners() {
         };
     });
 
-    // 3. Sự kiện xóa sản phẩm
+    // 3. Event remove product
     document.querySelectorAll('.remove-item-btn').forEach(button => {
         // Loại bỏ sự kiện cũ để tránh bị nhân đôi
         button.onclick = null;
@@ -217,18 +217,18 @@ function attachEventListeners() {
         };
     });
 
-    // 4. Sự kiện ĐẶT HÀNG NGAY (Checkout) - Đã sửa để chuyển trang
+    // 4. Event PLACE ORDER NOW (Checkout) - Fixed to redirect page
     const checkoutBtn = document.querySelector(".checkout-btn");
     if (checkoutBtn) {
         checkoutBtn.onclick = null; // Reset click
         checkoutBtn.onclick = () => {
             const cart = getCart();
             if (cart.length === 0) {
-                alert("Giỏ hàng của bạn đang trống! Vui lòng thêm sản phẩm để đặt hàng.");
+                alert("Your cart is empty! Please add products to place an order.");
                 return;
             }
             
-            // 👉 CHUYỂN HƯỚNG SANG TRANG THANH TOÁN
+            // 👉 REDIRECT TO CHECKOUT PAGE
             // Giả định đường dẫn là "../Thanhtoan/checkout.html"
             window.location.href = "../Thanhtoan/checkout.html";
         };
@@ -237,11 +237,11 @@ function attachEventListeners() {
 
 
 // ===================================
-// CHẠY CHỨC NĂNG KHI TRANG ĐƯỢC LOAD
+// RUN FUNCTION WHEN PAGE LOADS
 // ===================================
 
 document.addEventListener("DOMContentLoaded", () => {
     renderCart();
-    // Gọi updateCartCount ngay khi load trang để hiển thị số lượng trên header
+    // Call updateCartCount immediately when page loads to display quantity in header
     updateCartCount(); 
 });

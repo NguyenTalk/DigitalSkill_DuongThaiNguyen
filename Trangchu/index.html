@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BookStore - Trang bán sách</title>
+    <title>BookStore - Online Book Store</title>
     <link rel="stylesheet" href="Trangchu.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -17,34 +17,34 @@
 </h1>
 
         <nav>
-            <button id="themeToggle" class="theme-toggle" title="Đổi chế độ sáng/tối">
+            <button id="themeToggle" class="theme-toggle" title="Toggle Light/Dark Mode">
                 <i class="fas fa-moon"></i>
             </button>
 
-            <a href="index.html">Trang chủ</a>
+            <a href="index.html">Home</a>
            
-            <a href="../Giohang/cart.html" id="cartLink">Giỏ hàng</a>
+            <a href="../Giohang/cart.html" id="cartLink">Shopping Cart</a>
 
-            <a href="../loginregister/login.html" id="loginBtn">Đăng nhập</a>
-            <a href="../loginregister/register.html" id="registerBtn">Đăng ký</a>
+            <a href="../loginregister/login.html" id="loginBtn">Login</a>
+            <a href="../loginregister/register.html" id="registerBtn">Register</a>
 
             <span id="userInfo" style="display:none; font-weight:bold; color:white;">
-    <i class="fa-regular fa-face-smile"></i> Xin chào, <span id="nameDisplay"></span>!
+    <i class="fa-regular fa-face-smile"></i> Hello, <span id="nameDisplay"></span>!
 </span>
             <a href="#" id="logoutBtn" style="display:none; margin-left:10px; color:yellow; font-weight:bold;">
-                Đăng xuất
+                Logout
             </a>
         </nav>
     </header>
 
     <div class="search-bar">
     <div class="search-wrapper">
-        <input id="searchInput" type="text" placeholder="Tìm kiếm sách, tác giả...">
+        <input id="searchInput" type="text" placeholder="Search for books, authors...">
         <div id="suggestBox" class="suggest-box"></div>
     </div>
 
     <button id="searchBtn">
-        <i class="fas fa-search"></i> Tìm kiếm
+        <i class="fas fa-search"></i> Search
     </button>
 
     <button id="menu-btn" class="menu-btn">
@@ -53,35 +53,35 @@
 </div>
 
     <div id="mega-menu" class="mega-menu">
-        <h2>📚 Danh mục sách</h2>
+        <h2>📚 Book Categories</h2>
         <div class="mega-content">
             <div class="mega-col">
-                <h3>📘 Sách Kinh Tế</h3>
-                <a href="../Danhmuc/category.html?type=kinh-te">Nhân vật - Bài học kinh doanh</a>
-                <a href="../Danhmuc/category.html?type=kinh-te">Quản trị - Lãnh đạo</a>
-                <a href="../Danhmuc/category.html?type=kinh-te">Marketing - Bán hàng</a>
-                <a href="../Danhmuc/category.html?type=kinh-te">Phân tích kinh tế</a>
+                <h3>📘 Economics Books</h3>
+                <a href="../Danhmuc/category.html?type=kinh-te">Characters - Business Lessons</a>
+                <a href="../Danhmuc/category.html?type=kinh-te">Management - Leadership</a>
+                <a href="../Danhmuc/category.html?type=kinh-te">Marketing - Sales</a>
+                <a href="../Danhmuc/category.html?type=kinh-te">Economic Analysis</a>
             </div>
 
             <div class="mega-col">
-                <h3>📙 Kỹ Năng Sống</h3>
-                <a href="../Danhmuc/category.html?type=ky-nang">Tư duy tích cực</a>
-                <a href="../Danhmuc/category.html?type=ky-nang">Giao tiếp - Ứng xử</a>
-                <a href="../Danhmuc/category.html?type=ky-nang">Quản lý thời gian</a>
+                <h3>📙 Life Skills</h3>
+                <a href="../Danhmuc/category.html?type=ky-nang">Positive Thinking</a>
+                <a href="../Danhmuc/category.html?type=ky-nang">Communication - Etiquette</a>
+                <a href="../Danhmuc/category.html?type=ky-nang">Time Management</a>
             </div>
             
             <div class="mega-col">
-                <h3>📗 Phát Triển Bản Thân</h3>
-                <a href="../Danhmuc/category.html?type=phat-trien">Tư duy phản biện</a>
-                <a href="../Danhmuc/category.html?type=phat-trien">Thành công</a>
-                <a href="../Danhmuc/category.html?type=phat-trien">Khởi nghiệp</a>
+                <h3>📗 Personal Development</h3>
+                <a href="../Danhmuc/category.html?type=phat-trien">Critical Thinking</a>
+                <a href="../Danhmuc/category.html?type=phat-trien">Success</a>
+                <a href="../Danhmuc/category.html?type=phat-trien">Entrepreneurship</a>
             </div>
 
             <div class="mega-col">
-                <h3>📕 Khác</h3>
-                <a href="../Danhmuc/category.html?type=tam-ly">Tâm Lý</a>
-                <a href="../Danhmuc/category.html?type=van-hoc">Văn Học</a>
-                <a href="../Danhmuc/category.html?type=thieu-nhi">Thiếu Nhi</a>
+                <h3>📕 Other</h3>
+                <a href="../Danhmuc/category.html?type=tam-ly">Psychology</a>
+                <a href="../Danhmuc/category.html?type=van-hoc">Literature</a>
+                <a href="../Danhmuc/category.html?type=thieu-nhi">Children</a>
             </div>
         </div>
     </div>
@@ -125,25 +125,25 @@
         </section>
 
         <section class="book-section flash-sale">
-            <h2>🔥 Flash Sale Hôm Nay</h2>
+            <h2>🔥 Today's Flash Sale</h2>
             <div id="flash-sale-grid" class="book-grid">
                 </div>
         </section>
 
         <section class="book-section featured-books">
-            <h2>⭐ Sách Nổi Bật</h2>
+            <h2>⭐ Featured Books</h2>
             <div id="featured-books-grid" class="book-grid">
                 </div>
         </section>
 
         <section class="book-section suggest-books">
-            <h2>💡 Gợi Ý Cho Bạn</h2>
+            <h2>💡 Recommendations For You</h2>
             <div id="suggest-books-grid" class="book-grid">
                 </div>
         </section>
 
         <section class="book-section monthly-best">
-            <h2>🏆 Best Seller Tháng</h2>
+            <h2>🏆 Monthly Best Sellers</h2>
             <div id="monthly-best-grid" class="book-grid">
                 </div>
         </section>
@@ -151,9 +151,9 @@
 
     <footer>
         <div class="footer-content">
-            <div><h3>BOOKSTORE</h3><p>Website bán sách hiện đại – nhanh – tiện lợi.</p></div>
-            <div><h4>Liên hệ</h4><p>Email: support@bookstore.vn</p><p>Hotline: 0123 456 789</p></div>
-            <div><h4>Follow chúng tôi</h4><p>Facebook</p><p>Zalo</p><p>TikTok</p></div>
+            <div><h3>BOOKSTORE</h3><p>Modern, fast, and convenient online bookstore.</p></div>
+            <div><h4>Contact</h4><p>Email: support@bookstore.vn</p><p>Hotline: 0123 456 789</p></div>
+            <div><h4>Follow Us</h4><p>Facebook</p><p>Zalo</p><p>TikTok</p></div>
         </div>
         <p class="copyright">© 2026 BookStore. All rights reserved.</p>
     </footer>
@@ -184,7 +184,7 @@
 
             const logoutBtn = document.getElementById("logoutBtn");
 
-            // Nếu đã đăng nhập
+            // If already logged in
             if (token && username) {
                 loginBtn.style.display = "none";
                 registerBtn.style.display = "none";
@@ -195,7 +195,7 @@
                 logoutBtn.style.display = "inline-block";
             }
 
-            // Xử lý đăng xuất
+            // Handle logout
             logoutBtn.addEventListener("click", function () {
                 localStorage.removeItem("token");
                 localStorage.removeItem("username");

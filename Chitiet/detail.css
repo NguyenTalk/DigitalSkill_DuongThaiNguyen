@@ -198,12 +198,12 @@
         font-size: 18px;
     }
 }
-    overflow-y: auto; /* Tạo thanh cuộn */
-    padding-right: 15px; /* Để tránh chữ dính vào thanh cuộn */
+    overflow-y: auto; /* Create scrollbar */
+    padding-right: 15px; /* To prevent text sticking to scrollbar */
 }
 
 .detail-scroll p {
-    white-space: pre-wrap; /* Giữ định dạng xuống dòng nếu có */
+    white-space: pre-wrap; /* Keep line break formatting if any */
 }
 
 
@@ -214,25 +214,25 @@
     }
 
     .detail-left {
-        order: 1; /* Ảnh lên trên cùng */
+        order: 1; /* Image on top */
         flex: 1 1 100%;
     }
 
     .detail-right {
-        order: 2; /* Thông tin xuống dưới */
+        order: 2; /* Information below */
         flex: 1 1 100%;
         padding-top: 0;
     }
     
     .product-header {
-        flex-direction: column; /* Xếp tên sách và nút theo chiều dọc */
-        align-items: flex-start; /* Căn lề trái */
+        flex-direction: column; /* Stack book name and button vertically */
+        align-items: flex-start; /* Align left */
     }
 
     .product-header h2 {
         margin-right: 0;
         font-size: 28px;
-        margin-bottom: 15px; /* Thêm khoảng cách giữa H2 và nút */
+        margin-bottom: 15px; /* Add spacing between H2 and button */
     }
     
     #add-to-cart {

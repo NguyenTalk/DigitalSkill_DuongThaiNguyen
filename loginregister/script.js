@@ -71,11 +71,11 @@ function handleLogin() {
   
   // Validate input
   if (!username || !password) {
-    showError(messageEl, '❌ Vui lòng nhập đầy đủ thông tin!');
+    showError(messageEl, '❌ Please enter complete information!');
     return;
   }
   
-  messageEl.textContent = '⏳ Đang xử lý...';
+  messageEl.textContent = '⏳ Processing...';
   messageEl.className = '';
   
   // Simulate small delay for better UX
@@ -99,11 +99,11 @@ function attemptLogin(username, password, messageEl) {
     }
     
     // ❌ User not found or wrong password
-    showError(messageEl, `❌ Tên đăng nhập hoặc mật khẩu không đúng!<br><br>💡 Dùng tài khoản demo:<br>👤 User: <strong>admin</strong><br>🔑 Password: <strong>123456</strong>`);
+    showError(messageEl, `❌ Username or password is incorrect!<br><br>💡 Use demo account:<br>👤 User: <strong>admin</strong><br>🔑 Password: <strong>123456</strong>`);
     
   } catch (error) {
     console.error('❌ Login error:', error);
-    showError(messageEl, '❌ Có lỗi xảy ra. Vui lòng thử lại!');
+    showError(messageEl, '❌ An error occurred. Please try again!');
   }
 }
 
@@ -115,7 +115,7 @@ function loginSuccess(username, messageEl, email) {
   localStorage.setItem('userEmail', email || '');
   
   // Show success message
-  messageEl.textContent = '✅ Đăng nhập thành công!';
+  messageEl.textContent = '✅ Login successful!';
   messageEl.className = 'success';
   
   // Redirect after 1 second

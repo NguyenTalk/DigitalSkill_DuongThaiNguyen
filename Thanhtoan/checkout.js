@@ -17,12 +17,12 @@ function updateCartCount() {
     const cart = getCart();
     const total = cart.reduce((s, i) => s + (i.quantity || 0), 0);
     const cartLink = document.getElementById("cartLink");
-    if (cartLink) cartLink.textContent = `Giỏ hàng (${total})`;
+    if (cartLink) cartLink.textContent = `Shopping Cart (${total})`;
 }
 
 /**
- * Backward-compatible: nếu cart cũ chưa lưu author thì tự bổ sung từ book.json
- * (không đổi giao diện, chỉ tránh hiện "undefined" ở checkout)
+ * Backward-compatible: if old cart did not save author then auto-add from book.json
+ * (don't change interface, just avoid showing "undefined" in checkout)
  */
 async function hydrateCartAuthors(cart) {
     if (!Array.isArray(cart) || cart.length === 0) return [];
@@ -50,8 +50,8 @@ async function hydrateCartAuthors(cart) {
         return hydrated;
 
     } catch (err) {
-        console.warn("Không thể bổ sung tác giả cho giỏ hàng:", err);
-        // fallback: vẫn đảm bảo không có undefined
+        console.warn("Unable to add author to cart:", err);
+        // fallback: still ensure no undefined
         return cart.map(item => item.author ? item : ({ ...item, author: "" }));
     }
 }
@@ -90,8 +90,8 @@ async function renderCheckout() {
                 <img src="../Trangchu/${item.image}" alt="">
                 <div>
                     <h4>${item.title}</h4>
-                    <p>Tác giả: ${authorText}</p>
-                    <p>Số lượng: <b>${qty}</b></p>
+                    <p>Author: ${authorText}</p>
+                    <p>Quantity: <b>${qty}</b></p>
                     <p>Giá: ${formatCurrency(sum)}</p>
                 </div>
             </div>
@@ -104,7 +104,7 @@ async function renderCheckout() {
 }
 
 // ===========================
-// TÍNH TOÁN TỔNG TIỀN
+// CALCULATE TOTAL AMOUNT
 // ===========================
 function updateTotalPrice() {
     const subtotalText = document.getElementById("subtotal-amount")?.textContent || "0";
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const code = voucherInput.value.trim();
 
             if (!code) {
-                alert("Vui lòng nhập mã voucher!");
+                alert("Please enter discount code!");
                 return;
             }
 
@@ -147,12 +147,12 @@ document.addEventListener("DOMContentLoaded", () => {
             if (validVouchers[code]) {
                 const discount = validVouchers[code];
                 document.getElementById("voucher-discount").textContent = formatCurrency(discount);
-                alert(`✅ Áp dụng voucher thành công! Giảm ${formatCurrency(discount)}`);
+                alert(`✅ Discount code applied successfully! Save ${formatCurrency(discount)}`);
                 voucherInput.disabled = true;
                 voucherBtn.disabled = true;
                 updateTotalPrice();
             } else {
-                alert("❌ Mã voucher không hợp lệ!");
+                alert("❌ Discount code is invalid!");
                 document.getElementById("voucher-discount").textContent = "0đ";
                 updateTotalPrice();
             }
@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const total = document.getElementById("total-amount").textContent;
 
         if (!address) {
-            alert("⚠️ Vui lòng nhập địa chỉ giao hàng!");
+            alert("⚠️ Please enter delivery address!");
             return;
         }
 
@@ -177,11 +177,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const paymentText = payment === "card" ? "thẻ" : "tiền mặt";
 
         alert(
-            `✅ Đơn hàng gồm ${cart.length} sản phẩm\n` +
+            `✅ Order contains ${cart.length} products\n` +
             `📍 Địa chỉ: ${address}\n` +
             `💳 Thanh toán: ${paymentText}\n` +
             `💰 Tổng tiền: ${total}\n\n` +
-            `Đơn hàng đã được gửi đi!`
+            `Order has been sent!`
         );
 
         localStorage.removeItem("cart");

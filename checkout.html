@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Thanh toán — Checkout</title>
+  <title>Payment — Checkout</title>
   <link rel="stylesheet" href="checkout.css">
 </head>
 <body>
     <header>
-    <h1>Giỏ hàng</h1>
+    <h1>Shopping Cart</h1>
     <nav>
-        <a href="../Trangchu/index.html">Trang chủ</a>
-        <a href="../Giohang/cart.html">Giỏ hàng</a>
+        <a href="../Trangchu/index.html">Home</a>
+        <a href="../Giohang/cart.html">Shopping Cart</a>
     </nav>
 </header>
 
   <div class="wrap">
     <header>
-      <a href="#" onclick="history.back();return false">← Quay lại</a>
-      <h1>Thanh toán đơn hàng</h1>
+      <a href="#" onclick="history.back();return false">← Go Back</a>
+      <h1>Payment Checkout</h1>
     </header>
 
     <div class="grid">
       <div>
         <div class="card">
           <div class="section-title">
-            <h2>Giỏ hàng</h2>
-            <div class="muted">Có <span id="item-count">2</span> sản phẩm</div>
+            <h2>Shopping Cart</h2>
+            <div class="muted">There are <span id="item-count">2</span> products</div>
           </div>
 
           <div id="cart-list"></div>
@@ -34,30 +34,30 @@
           <hr class="divider">
 
           <div>
-            <h3>Thông tin nhận hàng</h3>
+            <h3>Delivery Information</h3>
             <div class="form-grid">
               <div>
-                <label>Họ và tên</label>
-                <input id="fullname" type="text" placeholder="Nguyễn Văn A" />
+                <label>Full Name</label>
+                <input id="fullname" type="text" placeholder="John Doe" />
               </div>
               <div>
-                <label>Số điện thoại</label>
+                <label>Phone Number</label>
                 <input id="phone" type="text" placeholder="0944 xxxx" />
               </div>
               <div class="full">
-                <label>Địa chỉ</label>
-                <input id="address" type="text" placeholder="Số nhà, tên đường, phường/xã" />
+                <label>Address</label>
+                <input id="address" type="text" placeholder="Street address, city/district" />
               </div>
               <div>
-                <label>Tỉnh/Thành</label>
+                <label>Province/City</label>
                 <select id="province"></select>
               </div>
               <div>
-                <label>Quận/Huyện</label>
-                <input id="district" type="text" placeholder="Quận 1" />
+                <label>District</label>
+                <input id="district" type="text" placeholder="District" />
               </div>
               <div class="full">
-                <label>Ghi chú</label>
+                <label>Notes</label>
                 <textarea id="note" rows="2"></textarea>
               </div>
             </div>
@@ -65,43 +65,43 @@
         </div>
 
         <div class="card">
-          <h3>Phương thức thanh toán</h3>
+          <h3>Payment Method</h3>
           <div class="pay-options">
-            <label><input type="radio" name="pay" value="card" checked /> Thẻ/Online</label>
+            <label><input type="radio" name="pay" value="card" checked /> Card/Online</label>
             <label><input type="radio" name="pay" value="cod" /> COD</label>
-            <label><input type="radio" name="pay" value="bank" /> Chuyển khoản (QR)</label>
+            <label><input type="radio" name="pay" value="bank" /> Bank Transfer (QR)</label>
           </div>
-          <div class="note">Nếu chọn chuyển khoản, vui lòng thanh toán trong 30 phút.</div>
+          <div class="note">If you choose bank transfer, please pay within 30 minutes.</div>
         </div>
       </div>
 
       <aside class="summary card">
-        <h3>Đơn hàng</h3>
+        <h3>Order</h3>
         <div id="summary-items"></div>
-        <div class="row"><span class="muted">Tạm tính</span><span id="subtotal">₫0</span></div>
-        <div class="row"><span class="muted">Phí vận chuyển</span><span id="shipping">₫0</span></div>
-        <div class="row"><span class="muted">Giảm giá</span><span id="discount">-₫0</span></div>
+        <div class="row"><span class="muted">Subtotal</span><span id="subtotal">₫0</span></div>
+        <div class="row"><span class="muted">Shipping Fee</span><span id="shipping">₫0</span></div>
+        <div class="row"><span class="muted">Discount</span><span id="discount">-₫0</span></div>
         <hr class="divider">
-        <div class="row total"><span>Tổng cộng</span><span id="grand">₫0</span></div>
+        <div class="row total"><span>Total</span><span id="grand">₫0</span></div>
 
         <div class="voucher">
-          <label>Mã giảm giá</label>
+          <label>Discount Code</label>
           <div class="voucher-box">
-            <input id="voucher" type="text" placeholder="NHAPMA10" />
-            <button id="apply-voucher">Áp dụng</button>
+            <input id="voucher" type="text" placeholder="ENTERCODE10" />
+            <button id="apply-voucher">Apply</button>
           </div>
           <div id="voucher-msg" class="note"></div>
         </div>
 
-        <label>Dịch vụ giao hàng</label>
+        <label>Shipping Service</label>
         <select id="shipping-service" class="ship-select">
-          <option value="standard">Tiêu chuẩn (2-4 ngày)</option>
-          <option value="express">Nhanh (1-2 ngày) +₫30.000</option>
+          <option value="standard">Standard (2-4 days)</option>
+          <option value="express">Express (1-2 days) +₫30.000</option>
         </select>
 
         <div class="controls">
-          <button class="btn btn-primary" id="pay-btn">Xác nhận & Thanh toán</button>
-          <button class="btn btn-ghost" id="save-btn">Lưu nháp</button>
+          <button class="btn btn-primary" id="pay-btn">Confirm & Payment</button>
+          <button class="btn btn-ghost" id="save-btn">Save Draft</button>
         </div>
       </aside>
     </div>
@@ -110,18 +110,18 @@
   <div id="qr-modal" class="modal hidden">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>Thanh toán bằng QR</h3>
+        <h3>Payment via QR</h3>
         <button onclick="closeQR()">✕</button>
       </div>
       <div class="modal-body">
         <img class="qr" src="qr.png" alt="QR" />
         <div class="qr-info">
-          <div>Ngân hàng: Ví dụ</div>
-          <div class="bold">STK: 0123 456 789</div>
+          <div>Bank: Example</div>
+          <div class="bold">Account: 0123 456 789</div>
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn btn-primary" onclick="closeQR()">Đã chuyển tiền</button>
+        <button class="btn btn-primary" onclick="closeQR()">Payment Confirmed</button>
       </div>
     </div>
   </div>

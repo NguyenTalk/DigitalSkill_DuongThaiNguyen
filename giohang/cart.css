@@ -336,13 +336,13 @@
     padding-top: 15px;
     font-size: 22px;
     font-weight: bold;
-    color: #0a4fff; /* Màu xanh nổi bật */
+    color: #0a4fff; /* Highlight blue color */
 }
 
 .checkout-btn {
     width: 100%;
     padding: 15px;
-    background: #c62828; /* Màu đỏ */
+    background: #c62828; /* Red color */
     color: white;
     border: none;
     border-radius: 8px;
@@ -394,7 +394,7 @@
     }
 
     .item-info {
-        flex-basis: calc(100% - 70px); /* Để lại chỗ cho nút xóa */
+        flex-basis: calc(100% - 70px); /* Leave space for delete button */
         order: 1; 
         min-width: auto;
         margin-bottom: 10px;
@@ -427,7 +427,7 @@
     }
 }
 /* ========================================= */
-/* CSS MỚI: BỐ CỤC HAI CỘT */
+/* NEW CSS: TWO-COLUMN LAYOUT */
 /* ========================================= */
 
 /* Khối bao quanh 2 cột chính */
@@ -437,13 +437,13 @@
     align-items: flex-start; /* Căn lề trên */
 }
 
-/* Cột danh sách sản phẩm (chiếm không gian lớn hơn) */
+/* Product list column (takes up larger space) */
 .cart-items-column {
     flex: 3; /* Chiếm 3 phần */
     min-width: 60%;
 }
 
-/* Cột tóm tắt đơn hàng (chiếm không gian nhỏ hơn) */
+/* Order summary column (takes up smaller space) */
 .cart-summary-column {
     flex: 1; /* Chiếm 1 phần */
     min-width: 300px;

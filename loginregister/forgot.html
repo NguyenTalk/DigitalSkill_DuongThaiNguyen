@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quên mật khẩu</title>
+  <title>Forgot Password</title>
 
-  <!-- Dùng lại CSS đang có -->
+  <!-- Reuse existing CSS -->
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="register.css">
   <link rel="stylesheet" href="forgot.css">
@@ -13,32 +13,32 @@
 <body>
 
   <div class="container">
-    <h2>Quên mật khẩu</h2>
+    <h2>Forgot Password</h2>
 
-    <!-- BƯỚC 1: NHẬP TÊN ĐĂNG NHẬP -->
+    <!-- STEP 1: ENTER USERNAME -->
     <div id="stepEmail">
-      <p>Nhập <b>tên đăng nhập</b> để nhận mã OTP (demo – không gửi thật).</p>
+      <p>Enter <b>username</b> to receive OTP code (demo - not sent actually).</p>
 
-      <!-- đổi id=email => username để khớp logic login -->
-      <input id="username" type="text" placeholder="Nhập tên đăng nhập (vd: Nguyen12)" required />
-      <button id="btnSendOtp">Gửi mã OTP</button>
+      <!-- changed id=email => username to match login logic -->
+      <input id="username" type="text" placeholder="Enter username (ex: Nguyen12)" required />
+      <button id="btnSendOtp">Send OTP Code</button>
 
       <p class="hint">
-        <span>Bạn đã nhớ mật khẩu?</span>
-        <a href="login.html">Đăng nhập</a>
+        <span>Remember your password?</span>
+        <a href="login.html">Login</a>
       </p>
     </div>
 
-    <!-- BƯỚC 2: NHẬP OTP + MẬT KHẨU MỚI -->
+    <!-- STEP 2: ENTER OTP + NEW PASSWORD -->
     <div id="stepOtp" style="display:none;">
-      <p>Nhập mã OTP (demo) và đặt mật khẩu mới.</p>
+      <p>Enter OTP code (demo) and set new password.</p>
 
-      <input id="otp" type="text" inputmode="numeric" placeholder="Nhập OTP (6 số)" maxlength="6" />
-      <input id="newPassword" type="password" placeholder="Mật khẩu mới" />
-      <input id="confirmPassword" type="password" placeholder="Nhập lại mật khẩu mới" />
+      <input id="otp" type="text" inputmode="numeric" placeholder="Enter OTP (6 digits)" maxlength="6" />
+      <input id="newPassword" type="password" placeholder="New password" />
+      <input id="confirmPassword" type="password" placeholder="Re-enter new password" />
 
-      <button id="btnVerify">Xác nhận</button>
-      <button id="btnBack" class="btn-secondary">Quay lại</button>
+      <button id="btnVerify">Confirm</button>
+      <button id="btnBack" class="btn-secondary">Back</button>
 
       <p class="demo-otp" id="demoOtp" style="display:none;"></p>
     </div>

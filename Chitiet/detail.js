@@ -1,7 +1,7 @@
 // detail.js
 
 // =====================
-// HÀM KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP
+// FUNCTION CHECK LOGIN STATUS
 // =====================
 
 function checkLoginStatus() {
@@ -17,7 +17,7 @@ function checkLoginStatus() {
     const logoutBtn = document.getElementById("logoutBtn");
 
     if (token && username) {
-        // Đã đăng nhập
+        // Already logged in
         if (loginBtn) loginBtn.style.display = "none";
         if (registerBtn) registerBtn.style.display = "none";
 
@@ -30,12 +30,12 @@ function checkLoginStatus() {
                 e.preventDefault();
                 localStorage.removeItem("token");
                 localStorage.removeItem("username");
-                alert("Đã đăng xuất thành công!");
+                alert("Logged out successfully!");
                 window.location.reload();
             };
         }
     } else {
-        // Chưa đăng nhập
+        // Not logged in
         if (loginBtn) loginBtn.style.display = "inline-block";
         if (registerBtn) registerBtn.style.display = "inline-block";
         if (userInfo) userInfo.style.display = "none";
@@ -44,7 +44,7 @@ function checkLoginStatus() {
 }
 
 // =====================
-// HÀM QUẢN LÝ GIỎ HÀNG CHUNG
+// SHARED CART MANAGEMENT FUNCTIONS
 // =====================
 
 function getCart() {
@@ -55,29 +55,29 @@ function saveCart(cart) {
     localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// Hàm này được gọi để cập nhật số lượng sách trên header
+// Function called to update book quantity on header
 function updateCartCount() {
     const cart = getCart();
     const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
     const cartLink = document.getElementById("cartLink");
     if (cartLink) {
-        cartLink.textContent = `Giỏ hàng (${totalCount})`;
+        cartLink.textContent = `Shopping Cart (${totalCount})`;
     }
 }
 
-// Hàm Thêm vào giỏ hàng
+// Function Add to cart
 function addToCart(book) {
     let cart = getCart();
     const existingItemIndex = cart.findIndex(item => item.id === book.id);
 
     if (existingItemIndex > -1) {
         cart[existingItemIndex].quantity += 1;
-        // Backward-compatible: bổ sung author nếu trước đó cart chưa lưu
+        // Backward-compatible: add author if cart didn't have it before
         if (!cart[existingItemIndex].author && book.author) {
             cart[existingItemIndex].author = book.author;
         }
     } else {
-        // Lấy các trường cần thiết để lưu vào giỏ hàng
+        // Get required fields to save to cart
         cart.push({
             id: book.id,
             title: book.title,
@@ -89,24 +89,24 @@ function addToCart(book) {
     }
 
     saveCart(cart);
-    alert(`${book.title} đã được thêm vào giỏ hàng!`);
+    alert(`${book.title} has been added to cart!`);
     
-    // Cập nhật số lượng trên Header ngay sau khi thêm
+    // Update quantity on Header right after adding
     updateCartCount(); 
 
-    // Bạn có thể chuyển hướng về trang giỏ hàng sau khi thêm
+    // You can redirect to cart page after adding
     // window.location.href = "../Giohang/cart.html";
 }
 
 
-// Kiểm tra trạng thái đăng nhập khi trang tải
+// Check login status when page loads
 checkLoginStatus();
 
 // =====================
-// LOAD DỮ LIỆU VÀ GÁN SỰ KIỆN
+// LOAD DATA AND ATTACH EVENTS
 // =====================
 
-// Lấy id sách từ URL: detail.html?id=2
+// Get book id from URL: detail.html?id=2
 const params = new URLSearchParams(window.location.search);
 const bookId = parseInt(params.get("id"));
 
@@ -116,16 +116,16 @@ fetch("../Trangchu/book.json")
     const book = data.find(b => b.id === bookId);
     
     if (!book) {
-      document.querySelector(".detail-right").innerHTML = "<p>Không tìm thấy sách.</p>";
+      document.querySelector(".detail-right").innerHTML = "<p>Book not found.</p>";
       return;
     }
 
-    // Định dạng giá tiền
+    // Format price
     const formattedPrice = book.price.toLocaleString('vi-VN') + ' VNĐ';
 
-    // Gán dữ liệu vào DOM
+    // Assign data to DOM
     const img = document.getElementById("book-image");
-    // Đường dẫn ảnh phải là ../Trangchu/images/...
+    // Image path must be ../Trangchu/images/...
     img.src = `../Trangchu/${book.image}`; 
     img.alt = book.title;
 
@@ -135,7 +135,7 @@ fetch("../Trangchu/book.json")
     document.getElementById("book-rating").textContent = book.rating;
     document.getElementById("book-sold").textContent = book.sold;
     document.getElementById("book-description").textContent = book.description;
-    document.getElementById("book-detail").textContent = book.detail || "Chưa có thông tin chi tiết.";
+    document.getElementById("book-detail").textContent = book.detail || "No detailed information available.";
 
     // Nút thêm vào giỏ hàng
     document.getElementById("add-to-cart").onclick = () => {
@@ -146,6 +146,6 @@ fetch("../Trangchu/book.json")
     updateCartCount();
   })
   .catch(error => {
-      console.error("Lỗi khi tải chi tiết sách:", error);
-      document.querySelector(".detail-right").innerHTML = "<p>Đã xảy ra lỗi khi tải dữ liệu.</p>";
+      console.error("Error loading book details:", error);
+      document.querySelector(".detail-right").innerHTML = "<p>An error occurred while loading data.</p>";
   });

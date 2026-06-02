@@ -1,5 +1,5 @@
 // ==========================
-// BỎ DẤU TIẾNG VIỆT
+// REMOVE VIETNAMESE TONE MARKS
 // ==========================
 function removeVietnameseTones(str) {
     return str
@@ -16,20 +16,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const searchBtn = document.getElementById("searchBtn");
     const suggestBox = document.getElementById("suggestBox");
 
-    // Nếu trang nào KHÔNG có search thì bỏ qua
+    // If page does NOT have search, skip it
     if (!searchInput || !searchBtn || !suggestBox) return;
 
     // ==========================
-    // ĐÓNG SUGGEST BOX KHI CLICK NGOÀI
-    // ==========================
-    document.addEventListener("click", (e) => {
+    // CLOSE SUGGEST BOX WHEN CLICKING OUTSIDE
+    // ==========================    document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-wrapper") && !e.target.closest("#searchInput")) {
             suggestBox.classList.remove("active");
             suggestBox.style.display = "none";
         }
     });
 
-    // Đóng khi bấm Escape
+    // Close when pressing Escape
     searchInput.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
             suggestBox.classList.remove("active");
@@ -38,9 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ==========================
-    // GỢI Ý KHI GÕ
-    // ==========================
-    searchInput.addEventListener("input", () => {
+    // SUGGESTIONS WHILE TYPING
+    // ==========================    searchInput.addEventListener("input", () => {
         const keyword = removeVietnameseTones(searchInput.value.trim());
 
         if (!keyword) {
@@ -91,9 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ==========================
-    // TÌM KIẾM (ENTER + BUTTON)
-    // ==========================
-    function goSearch() {
+    // SEARCH (ENTER + BUTTON)
+    // ==========================    function goSearch() {
         const keyword = searchInput.value.trim();
         if (!keyword) return;
 
