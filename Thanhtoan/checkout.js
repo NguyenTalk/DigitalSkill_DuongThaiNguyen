@@ -185,6 +185,6 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         localStorage.removeItem("cart");
-        window.location.href = "../Trangchu/Trangchu.html";
+        window.location.href = "../Trangchu/index.html";
     });
 });

@@ -120,7 +120,7 @@ function loginSuccess(username, messageEl, email) {
   
   // Redirect after 1 second
   setTimeout(() => {
-    window.location.href = '../Trangchu/Trangchu.html';
+    window.location.href = '../Trangchu/index.html';
   }, 1000);
 }
 
