@@ -10,8 +10,8 @@ function removeVietnameseTones(str) {
         .toLowerCase();
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-
+// Initialize search when DOM is ready
+function initSearch() {
     const searchInput = document.getElementById("searchInput");
     const searchBtn = document.getElementById("searchBtn");
     const suggestBox = document.getElementById("suggestBox");
@@ -21,7 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================
     // CLOSE SUGGEST BOX WHEN CLICKING OUTSIDE
-    // ==========================    document.addEventListener("click", (e) => {
+    // ==========================
+    document.addEventListener("click", (e) => {
         if (!e.target.closest(".search-wrapper") && !e.target.closest("#searchInput")) {
             suggestBox.classList.remove("active");
             suggestBox.style.display = "none";
@@ -38,7 +39,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================
     // SUGGESTIONS WHILE TYPING
-    // ==========================    searchInput.addEventListener("input", () => {
+    // ==========================
+    searchInput.addEventListener("input", () => {
         const keyword = removeVietnameseTones(searchInput.value.trim());
 
         if (!keyword) {
@@ -48,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        fetch("../Trangchu/book.json")
+        fetch("/Trangchu/book.json")
             .then(res => res.json())
             .then(data => {
                 const results = data.filter(book =>
@@ -64,24 +66,24 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
-              results.slice(0, 8).forEach(book => {
-    const div = document.createElement("div");
-    div.className = "suggest-item";
+                results.slice(0, 8).forEach(book => {
+                    const div = document.createElement("div");
+                    div.className = "suggest-item";
 
-    div.innerHTML = `
-        <img src="../Trangchu/${book.image}" alt="${book.title}">
-        <div class="suggest-info">
-            <div class="suggest-title">${book.title}</div>
-            <div class="suggest-author">${book.author}</div>
-        </div>
-    `;
+                    div.innerHTML = `
+                        <img src="/Trangchu/${book.image}" alt="${book.title}">
+                        <div class="suggest-info">
+                            <div class="suggest-title">${book.title}</div>
+                            <div class="suggest-author">${book.author}</div>
+                        </div>
+                    `;
 
-    div.addEventListener("click", () => {
-        window.location.href = `../Chitiet/detail.html?id=${book.id}`;
-    });
+                    div.addEventListener("click", () => {
+                        window.location.href = `../Chitiet/detail.html?id=${book.id}`;
+                    });
 
-    suggestBox.appendChild(div);
-});
+                    suggestBox.appendChild(div);
+                });
 
                 suggestBox.classList.add("active");
                 suggestBox.style.display = "block";
@@ -90,7 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ==========================
     // SEARCH (ENTER + BUTTON)
-    // ==========================    function goSearch() {
+    // ==========================
+    function goSearch() {
         const keyword = searchInput.value.trim();
         if (!keyword) return;
 
@@ -105,5 +108,11 @@ document.addEventListener("DOMContentLoaded", () => {
     searchInput.addEventListener("keydown", e => {
         if (e.key === "Enter") goSearch();
     });
+}
 
-});
+// Call initSearch when DOM is ready or immediately if already loaded
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSearch);
+} else {
+    initSearch();
+}

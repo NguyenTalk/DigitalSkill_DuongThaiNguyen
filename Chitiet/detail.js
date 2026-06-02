@@ -126,7 +126,7 @@ fetch("../Trangchu/book.json")
     // Assign data to DOM
     const img = document.getElementById("book-image");
     // Image path must be ../Trangchu/images/...
-    img.src = `../Trangchu/${book.image}`; 
+    img.src = `../Trangchu/${book.image}`;
     img.alt = book.title;
 
     document.getElementById("book-title").textContent = book.title;

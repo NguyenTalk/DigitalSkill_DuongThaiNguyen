@@ -31,7 +31,7 @@ async function hydrateCartAuthors(cart) {
     if (!needsHydrate) return cart;
 
     try {
-        const res = await fetch("../Trangchu/book.json");
+        const res = await fetch("/Trangchu/book.json");
         const books = await res.json();
         const byId = new Map(books.map(b => [b.id, b]));
 
