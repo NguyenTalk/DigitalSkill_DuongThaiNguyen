@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: digitalskill
+    env: static
+    staticPublishPath: ./
+    routes:
+      - path: /
+        file: ./Trangchu/index.html
+      - path: /Trangchu
+        directory: ./Trangchu
+      - path: /giohang
+        directory: ./giohang
+      - path: /Chitiet
+        directory: ./Chitiet
+      - path: /Danhmuc
+        directory: ./Danhmuc
+      - path: /Thanhtoan
+        directory: ./Thanhtoan
+      - path: /loginregister
+        directory: ./loginregister
+      - path: /Common
+        directory: ./Common
