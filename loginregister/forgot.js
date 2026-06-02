@@ -27,6 +27,15 @@ btnSendOtp.addEventListener("click", () => {
     return;
   }
 
+  // Check if user exists in demo_users
+  const usersJson = localStorage.getItem("demo_users");
+  const users = usersJson ? JSON.parse(usersJson) : {};
+  
+  if (!users[username]) {
+    alert(`❌ Tên đăng nhập "${username}" không tồn tại!`);
+    return;
+  }
+
   const otp = generateOtp();
   const expiresAt = Date.now() + 2 * 60 * 1000; // 2 phút
 
@@ -45,7 +54,7 @@ btnSendOtp.addEventListener("click", () => {
     demoOtpEl.textContent = `OTP demo của bạn là: ${otp} (hết hạn sau 2 phút)`;
   }
 
-  alert("OTP đã được tạo (demo). Vui lòng dùng OTP hiển thị trên màn hình.");
+  alert("✅ OTP đã được tạo (demo). Vui lòng dùng OTP hiển thị trên màn hình.");
 });
 
 btnBack.addEventListener("click", () => {
@@ -94,14 +103,20 @@ btnVerify.addEventListener("click", () => {
     return;
   }
 
-  // ✅ Lưu mật khẩu mới theo username (demo)
-  localStorage.setItem("user_password_demo_" + username, newPass);
+  // ✅ Cập nhật mật khẩu trong demo_users
+  const demoUsers = JSON.parse(localStorage.getItem("demo_users")) || {};
+  
+  if (demoUsers[username]) {
+    demoUsers[username].password = newPass;
+    demoUsers[username].updatedAt = new Date().toISOString();
+    localStorage.setItem("demo_users", JSON.stringify(demoUsers));
+  }
 
   // Xoá OTP sau khi dùng
   localStorage.removeItem("reset_user");
   localStorage.removeItem("reset_otp");
   localStorage.removeItem("reset_otp_exp");
 
-  alert("Đổi mật khẩu (demo) thành công! Giờ bạn có thể đăng nhập lại.");
+  alert("✅ Đổi mật khẩu thành công! Giờ bạn có thể đăng nhập lại.");
   window.location.href = "login.html";
 });

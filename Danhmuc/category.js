@@ -182,3 +182,48 @@ function openDetail(id) {
     });
 
 })();
+
+// =====================
+// MEGA MENU HANDLER
+// =====================
+(function initMenuHandler() {
+    let initialized = false;
+
+    const observer = new MutationObserver(() => {
+        if (initialized) return;
+
+        const menuBtn = document.getElementById("menu-btn");
+        const megaMenu = document.getElementById("mega-menu");
+        const overlay = document.getElementById("menu-overlay");
+
+        if (!menuBtn || !megaMenu || !overlay) return;
+
+        initialized = true;
+        observer.disconnect();
+
+        menuBtn.onclick = () => {
+            megaMenu.classList.toggle("active");
+            overlay.classList.toggle("active");
+        };
+
+        overlay.onclick = () => {
+            megaMenu.classList.remove("active");
+            overlay.classList.remove("active");
+        };
+
+        // Đóng menu khi click vào các link
+        const megaLinks = megaMenu.querySelectorAll("a");
+        megaLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                megaMenu.classList.remove("active");
+                overlay.classList.remove("active");
+            });
+        });
+    });
+
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+
+})();

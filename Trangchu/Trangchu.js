@@ -129,9 +129,53 @@ function addToCartFromHome(book) {
 }
 
 // =====================
+// THEME TOGGLE
+// =====================
+function initTheme() {
+    const savedTheme = localStorage.getItem("theme") || "light";
+    const themeToggle = document.getElementById("themeToggle");
+    
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggle.title = "Chế độ sáng";
+    } else {
+        document.body.classList.remove("dark-mode");
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.title = "Chế độ tối";
+    }
+}
+
+function toggleTheme() {
+    const body = document.body;
+    const themeToggle = document.getElementById("themeToggle");
+    
+    if (body.classList.contains("dark-mode")) {
+        // Chuyển sang sáng
+        body.classList.remove("dark-mode");
+        localStorage.setItem("theme", "light");
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        themeToggle.title = "Chế độ tối";
+    } else {
+        // Chuyển sang tối
+        body.classList.add("dark-mode");
+        localStorage.setItem("theme", "dark");
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        themeToggle.title = "Chế độ sáng";
+    }
+}
+
+// =====================
 // KHỞI TẠO TRANG + MENU
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
+    // Khởi tạo theme
+    initTheme();
+    
+    // Thêm event listener cho nút theme toggle
+    const themeToggle = document.getElementById("themeToggle");
+    themeToggle.addEventListener("click", toggleTheme);
+    
     loadBooks(); 
     updateCartCount();
 
@@ -140,23 +184,54 @@ document.addEventListener("DOMContentLoaded", () => {
     const megaMenu = document.getElementById("mega-menu");
     const overlay = document.getElementById("menu-overlay");
 
-    menuBtn.onclick = () => {
-        megaMenu.classList.toggle("active");
-        overlay.style.display = megaMenu.classList.contains("active") ? "block" : "none";
-    };
+    if (menuBtn && megaMenu && overlay) {
+        menuBtn.onclick = () => {
+            megaMenu.classList.toggle("active");
+            overlay.classList.toggle("active");
+        };
 
-    overlay.onclick = () => {
-        megaMenu.classList.remove("active");
-        overlay.style.display = "none";
-    };
+        overlay.onclick = () => {
+            megaMenu.classList.remove("active");
+            overlay.classList.remove("active");
+        };
+
+        // Đóng menu khi click vào các link
+        const megaLinks = megaMenu.querySelectorAll("a");
+        megaLinks.forEach(link => {
+            link.addEventListener("click", () => {
+                megaMenu.classList.remove("active");
+                overlay.classList.remove("active");
+            });
+        });
+    }
 
     // Banner slide
     let currentBanner = 0;
     const banners = document.querySelectorAll(".banner");
+    const dots = document.querySelectorAll(".dot");
+
+    function updateDots() {
+        dots.forEach((dot, index) => {
+            if (index === currentBanner) {
+                dot.classList.add("active");
+            } else {
+                dot.classList.remove("active");
+            }
+        });
+    }
+
     window.moveBanner = function(direction) {
         banners[currentBanner].classList.remove("active");
         currentBanner = (currentBanner + direction + banners.length) % banners.length;
         banners[currentBanner].classList.add("active");
+        updateDots();
+    };
+
+    window.goToBanner = function(index) {
+        banners[currentBanner].classList.remove("active");
+        currentBanner = index;
+        banners[currentBanner].classList.add("active");
+        updateDots();
     };
 });
 

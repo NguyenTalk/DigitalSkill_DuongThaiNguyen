@@ -12,12 +12,14 @@
     <header>
        <h1 class="logo">
   <a href="../Trangchu/Trangchu.html" class="logo-link">
-    BookStore – Giáng Sinh 2025
+    BookStore – ThaiNgyen 2026
   </a>
 </h1>
 
         <nav>
-           
+            <button id="themeToggle" class="theme-toggle" title="Đổi chế độ sáng/tối">
+                <i class="fas fa-moon"></i>
+            </button>
 
             <a href="Trangchu.html">Trang chủ</a>
            
@@ -55,7 +57,7 @@
         <div class="mega-content">
             <div class="mega-col">
                 <h3>📘 Sách Kinh Tế</h3>
-                <a href="../danhmuc/category.html?type=kinh-te">Nhân vật - Bài học kinh doanh</a>
+                <a href="../Danhmuc/category.html?type=kinh-te">Nhân vật - Bài học kinh doanh</a>
                 <a href="../Danhmuc/category.html?type=kinh-te">Quản trị - Lãnh đạo</a>
                 <a href="../Danhmuc/category.html?type=kinh-te">Marketing - Bán hàng</a>
                 <a href="../Danhmuc/category.html?type=kinh-te">Phân tích kinh tế</a>
@@ -86,14 +88,40 @@
     <div id="menu-overlay"></div>
 
     <main class="container">
-        <section class="banner-section">
-            <div class="banner-container">
-                <img src="images/banner1.webp" class="banner active" alt="Banner 1">
-                <img src="images/banner2.webp" class="banner" alt="Banner 2">
-                <img src="images/Banner3.jpg" class="banner" alt="Banner 3">
+        <section class="hero-section">
+            <div class="hero-grid">
+                <!-- Banner 1 - Left -->
+                <div class="hero-item hero-banner-main">
+                    <div class="banner-container">
+                        <img src="images/Banner1.png" class="banner active" alt="Banner 1">
+                        <img src="images/Banner2.png" class="banner" alt="Banner 2">
+                        <img src="images/Banner3.jpg" class="banner" alt="Banner 3">
+                    </div>
+                    <button class="banner-btn left" onclick="moveBanner(-1)">❮</button>
+                    <button class="banner-btn right" onclick="moveBanner(1)">❯</button>
+                    <div class="banner-dots">
+                        <span class="dot active" onclick="goToBanner(0)"></span>
+                        <span class="dot" onclick="goToBanner(1)"></span>
+                        <span class="dot" onclick="goToBanner(2)"></span>
+                    </div>
+                </div>
+
+                </div>
             </div>
-            <button class="banner-btn left" onclick="moveBanner(-1)">❮</button>
-            <button class="banner-btn right" onclick="moveBanner(1)">❯</button>
+        </section>
+
+        <section class="poster-section">
+            <div class="poster-container">
+                <div class="poster-item">
+                    <img src="images/poster1.png" alt="Poster 1">
+                </div>
+                <div class="poster-item">
+                    <img src="images/poster2.png" alt="Poster 2">
+                </div>
+                <div class="poster-item">
+                    <img src="images/poster3.png" alt="Poster 3">
+                </div>
+            </div>
         </section>
 
         <section class="book-section flash-sale">
@@ -127,7 +155,7 @@
             <div><h4>Liên hệ</h4><p>Email: support@bookstore.vn</p><p>Hotline: 0123 456 789</p></div>
             <div><h4>Follow chúng tôi</h4><p>Facebook</p><p>Zalo</p><p>TikTok</p></div>
         </div>
-        <p class="copyright">© 2025 BookStore. All rights reserved.</p>
+        <p class="copyright">© 2026 BookStore. All rights reserved.</p>
     </footer>
 
     <script>
@@ -176,28 +204,11 @@
             });
         });
     </script>
-    <!-- Hiệu ứng tuyết rơi -->
-<div class="snow"></div>
-<script>
-    function createSnow() {
-        const snow = document.createElement("div");
-        snow.className = "snowflake";
-        snow.style.left = Math.random() * window.innerWidth + "px";
-        snow.style.animationDuration = 2 + Math.random() * 3 + "s";
-        snow.style.opacity = Math.random();
-        snow.style.fontSize = Math.random() * 10 + 10 + "px";
-        snow.innerHTML = "❄";
-        document.body.appendChild(snow);
 
-        setTimeout(() => snow.remove(), 5000);
-    }
-
-    setInterval(createSnow, 150);
-</script>
-<script>
+    <script>
 const toggleBtn = document.getElementById("themeToggle");
 const body = document.body;
 </script>
-<script src="../common/search.js"></script>
+<script src="../Common/search.js"></script>
 </body>
 </html>

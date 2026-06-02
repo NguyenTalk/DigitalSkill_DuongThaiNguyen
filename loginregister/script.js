@@ -1,76 +1,131 @@
-// 🔐 Xử lý đăng nhập
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
+// ========================================
+// LOGIN SCRIPT - DEMO MODE
+// ========================================
 
-  const username = document.getElementById("username").value.trim();
-  const password = document.getElementById("password").value.trim();
-  const message = document.getElementById("message");
+// Initialize demo accounts on page load
+window.addEventListener('DOMContentLoaded', function() {
+  initializeDemoAccounts();
+  setupLoginForm();
+  setupPasswordToggle();
+});
 
-  message.textContent = "Đang xử lý...";
-  message.className = "";
-
-  // ✅ 1) Ưu tiên đăng nhập bằng mật khẩu demo (nếu đã reset ở forgot.js)
-  const demoPass = localStorage.getItem("user_password_demo_" + username);
-  if (demoPass) {
-    if (password === demoPass) {
-      message.textContent = "Đăng nhập thành công (demo)!";
-      message.className = "success";
-
-      // Tạo token demo để web bạn vẫn nhận là đã đăng nhập
-      localStorage.setItem("token", "demo-token");
-      localStorage.setItem("username", username);
-
-      setTimeout(() => {
-        window.location.href = "../Trangchu/Trangchu.html";
-      }, 800);
-    } else {
-      message.textContent = "Mật khẩu không đúng (demo)!";
-      message.className = "error";
-    }
-    return; // ✅ đã xử lý demo thì không gọi API nữa
+// 1️⃣ Initialize Demo Accounts
+function initializeDemoAccounts() {
+  const existingUsers = localStorage.getItem('demo_users');
+  
+  if (!existingUsers) {
+    const defaultUsers = {
+      admin: {
+        username: 'admin',
+        email: 'admin@bookstore.local',
+        password: '123456'
+      }
+    };
+    localStorage.setItem('demo_users', JSON.stringify(defaultUsers));
+    console.log('✅ Demo accounts initialized');
   }
+}
 
-  // ✅ 2) Nếu không có demoPass thì dùng API như cũ
+// 2️⃣ Setup Login Form
+function setupLoginForm() {
+  const form = document.getElementById('loginForm');
+  
+  if (!form) {
+    console.error('❌ loginForm not found');
+    return;
+  }
+  
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    handleLogin();
+  });
+}
+
+// 3️⃣ Setup Password Toggle
+function setupPasswordToggle() {
+  const toggle = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+  
+  if (!toggle || !passwordInput) return;
+  
+  toggle.addEventListener('click', function() {
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
+    toggle.textContent = isPassword ? '🙈' : '👁';
+  });
+}
+
+// 4️⃣ Main Login Handler
+function handleLogin() {
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const messageEl = document.getElementById('message');
+  
+  if (!usernameInput || !passwordInput || !messageEl) {
+    console.error('❌ Form elements not found');
+    return;
+  }
+  
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+  
+  // Validate input
+  if (!username || !password) {
+    showError(messageEl, '❌ Vui lòng nhập đầy đủ thông tin!');
+    return;
+  }
+  
+  messageEl.textContent = '⏳ Đang xử lý...';
+  messageEl.className = '';
+  
+  // Simulate small delay for better UX
+  setTimeout(() => {
+    attemptLogin(username, password, messageEl);
+  }, 500);
+}
+
+// 5️⃣ Attempt Login
+function attemptLogin(username, password, messageEl) {
   try {
-    const response = await fetch("https://banhngot.fitlhu.com/api/auth/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ username, password })
-    });
-
-    const data = await response.json();
-
-    if (data.success) {
-      message.textContent = data.message;
-      message.className = "success";
-
-      localStorage.setItem("token", data.data.token);
-      localStorage.setItem("username", data.data.username);
-
-      setTimeout(() => {
-        window.location.href = "../Trangchu/Trangchu.html";
-      }, 1000);
-    } else {
-      message.textContent = data.message || "Đăng nhập thất bại!";
-      message.className = "error";
+    // Get demo users from localStorage
+    const usersJson = localStorage.getItem('demo_users');
+    const users = usersJson ? JSON.parse(usersJson) : {};
+    
+    // Check if user exists and password matches
+    if (users[username] && users[username].password === password) {
+      // ✅ Login successful
+      loginSuccess(username, messageEl, users[username].email);
+      return;
     }
+    
+    // ❌ User not found or wrong password
+    showError(messageEl, `❌ Tên đăng nhập hoặc mật khẩu không đúng!<br><br>💡 Dùng tài khoản demo:<br>👤 User: <strong>admin</strong><br>🔑 Password: <strong>123456</strong>`);
+    
   } catch (error) {
-    console.error(error);
-    message.textContent = "Không thể kết nối tới máy chủ!";
-    message.className = "error";
+    console.error('❌ Login error:', error);
+    showError(messageEl, '❌ Có lỗi xảy ra. Vui lòng thử lại!');
   }
-});
+}
 
-// 👁 Hiện / ẩn mật khẩu
-const passwordInput = document.getElementById("password");
-const togglePassword = document.getElementById("togglePassword");
+// 6️⃣ Login Success
+function loginSuccess(username, messageEl, email) {
+  // Save to localStorage
+  localStorage.setItem('token', 'demo-token-' + Date.now());
+  localStorage.setItem('username', username);
+  localStorage.setItem('userEmail', email || '');
+  
+  // Show success message
+  messageEl.textContent = '✅ Đăng nhập thành công!';
+  messageEl.className = 'success';
+  
+  // Redirect after 1 second
+  setTimeout(() => {
+    window.location.href = '../Trangchu/Trangchu.html';
+  }, 1000);
+}
 
-togglePassword.addEventListener("click", () => {
-  const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
-  passwordInput.setAttribute("type", type);
-
-  // Đổi icon khi bật/tắt
-  togglePassword.textContent = type === "password" ? "👁" : "🙈";
-});
+// 7️⃣ Show Error
+function showError(messageEl, text) {
+  messageEl.innerHTML = text;
+  messageEl.className = 'error';
+}

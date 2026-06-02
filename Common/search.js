@@ -20,6 +20,24 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!searchInput || !searchBtn || !suggestBox) return;
 
     // ==========================
+    // ĐÓNG SUGGEST BOX KHI CLICK NGOÀI
+    // ==========================
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-wrapper") && !e.target.closest("#searchInput")) {
+            suggestBox.classList.remove("active");
+            suggestBox.style.display = "none";
+        }
+    });
+
+    // Đóng khi bấm Escape
+    searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            suggestBox.classList.remove("active");
+            suggestBox.style.display = "none";
+        }
+    });
+
+    // ==========================
     // GỢI Ý KHI GÕ
     // ==========================
     searchInput.addEventListener("input", () => {
@@ -27,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (!keyword) {
             suggestBox.innerHTML = "";
+            suggestBox.classList.remove("active");
             suggestBox.style.display = "none";
             return;
         }
@@ -42,11 +61,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 suggestBox.innerHTML = "";
 
                 if (results.length === 0) {
+                    suggestBox.classList.remove("active");
                     suggestBox.style.display = "none";
                     return;
                 }
 
-              results.slice(0, 6).forEach(book => {
+              results.slice(0, 8).forEach(book => {
     const div = document.createElement("div");
     div.className = "suggest-item";
 
@@ -65,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     suggestBox.appendChild(div);
 });
 
-
+                suggestBox.classList.add("active");
                 suggestBox.style.display = "block";
             });
     });
@@ -77,6 +97,8 @@ document.addEventListener("DOMContentLoaded", () => {
         const keyword = searchInput.value.trim();
         if (!keyword) return;
 
+        suggestBox.classList.remove("active");
+        suggestBox.style.display = "none";
         window.location.href =
             `../Danhmuc/category.html?search=${encodeURIComponent(keyword)}`;
     }

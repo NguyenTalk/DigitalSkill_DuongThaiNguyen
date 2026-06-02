@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Authentication</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .test-box {
+      border: 2px solid #0a4fff;
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 8px;
+    }
+    .success { color: green; }
+    .error { color: red; }
+    button {
+      padding: 10px 20px;
+      background: #0a4fff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 10px 0;
+    }
+    button:hover { background: #0333cc; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Test Authentication System</h1>
+  
+  <div class="test-box">
+    <h2>1️⃣ Test Demo Accounts</h2>
+    <button onclick="testDemoAccounts()">Test Demo Accounts</button>
+    <div id="testResult1"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>2️⃣ Test Login with admin/123456</h2>
+    <button onclick="testLoginSuccess()">Test Login Success</button>
+    <div id="testResult2"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>3️⃣ Test Login with wrong password</h2>
+    <button onclick="testLoginFail()">Test Login Fail</button>
+    <div id="testResult3"></div>
+  </div>
+
+  <div class="test-box">
+    <h2>4️⃣ LocalStorage Contents</h2>
+    <button onclick="showStorage()">Show Storage</button>
+    <pre id="storageDisplay"></pre>
+  </div>
+
+  <div class="test-box">
+    <h2>5️⃣ Clear All Data</h2>
+    <button onclick="clearAll()">Clear Storage</button>
+    <div id="testResult5"></div>
+  </div>
+
+  <script>
+    function testDemoAccounts() {
+      try {
+        const usersJson = localStorage.getItem('demo_users');
+        const users = usersJson ? JSON.parse(usersJson) : {};
+        
+        const result = document.getElementById('testResult1');
+        
+        if (Object.keys(users).length === 0) {
+          // Initialize
+          const defaultUsers = {
+            admin: {
+              username: 'admin',
+              email: 'admin@bookstore.local',
+              password: '123456'
+            }
+          };
+          localStorage.setItem('demo_users', JSON.stringify(defaultUsers));
+          result.innerHTML = '<p class="success">✅ Demo accounts initialized!</p>';
+        } else {
+          result.innerHTML = `<p class="success">✅ Demo accounts exist:</p><pre>${JSON.stringify(users, null, 2)}</pre>`;
+        }
+      } catch (error) {
+        document.getElementById('testResult1').innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+      }
+    }
+
+    function testLoginSuccess() {
+      try {
+        // Ensure demo accounts exist
+        const usersJson = localStorage.getItem('demo_users');
+        const users = usersJson ? JSON.parse(usersJson) : {};
+        
+        if (!users.admin) {
+          users.admin = {
+            username: 'admin',
+            email: 'admin@bookstore.local',
+            password: '123456'
+          };
+          localStorage.setItem('demo_users', JSON.stringify(users));
+        }
+
+        // Test login
+        const username = 'admin';
+        const password = '123456';
+        
+        if (users[username] && users[username].password === password) {
+          document.getElementById('testResult2').innerHTML = '<p class="success">✅ Login SUCCESS! (admin/123456)</p>';
+        } else {
+          document.getElementById('testResult2').innerHTML = '<p class="error">❌ Login FAILED!</p>';
+        }
+      } catch (error) {
+        document.getElementById('testResult2').innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+      }
+    }
+
+    function testLoginFail() {
+      try {
+        const usersJson = localStorage.getItem('demo_users');
+        const users = usersJson ? JSON.parse(usersJson) : {};
+        
+        const username = 'admin';
+        const password = 'wrongpassword';
+        
+        if (users[username] && users[username].password === password) {
+          document.getElementById('testResult3').innerHTML = '<p class="error">❌ Unexpected: Login should fail!</p>';
+        } else {
+          document.getElementById('testResult3').innerHTML = '<p class="success">✅ Login correctly rejected!</p>';
+        }
+      } catch (error) {
+        document.getElementById('testResult3').innerHTML = `<p class="error">❌ Error: ${error.message}</p>`;
+      }
+    }
+
+    function showStorage() {
+      try {
+        const usersJson = localStorage.getItem('demo_users');
+        const users = usersJson ? JSON.parse(usersJson) : {};
+        
+        const storage = {
+          demo_users: users,
+          token: localStorage.getItem('token'),
+          username: localStorage.getItem('username')
+        };
+        
+        document.getElementById('storageDisplay').textContent = JSON.stringify(storage, null, 2);
+      } catch (error) {
+        document.getElementById('storageDisplay').textContent = 'Error: ' + error.message;
+      }
+    }
+
+    function clearAll() {
+      localStorage.clear();
+      document.getElementById('testResult5').innerHTML = '<p class="success">✅ All storage cleared!</p>';
+    }
+
+    // Auto-run tests on load
+    window.addEventListener('load', () => {
+      testDemoAccounts();
+      testLoginSuccess();
+      showStorage();
+    });
+  </script>
+</body>
+</html>

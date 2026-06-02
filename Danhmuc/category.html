@@ -6,6 +6,7 @@
     <title>Danh mục sách</title>
 
     <link rel="stylesheet" href="../Trangchu/Trangchu.css">
+    <link rel="stylesheet" href="category.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
@@ -15,7 +16,6 @@
 <div id="mega-menu" class="mega-menu">
 
     <h2>📚 Danh mục sách</h2>
-    <button id="close-menu-btn">X</button>
 
     <div class="mega-content">
 
@@ -104,6 +104,37 @@
     </button>
 </div>
 
+<!-- Category Selection Cards -->
+<section class="category-section">
+    <h2>📚 Chọn Danh Mục</h2>
+    <div class="category-cards">
+        <a href="category.html?type=kinh-te" class="category-card cat-blue">
+            <div class="cat-icon">📘</div>
+            <div class="cat-name">Sách Kinh Tế</div>
+        </a>
+        <a href="category.html?type=ky-nang" class="category-card cat-red">
+            <div class="cat-icon">📙</div>
+            <div class="cat-name">Kỹ Năng Sống</div>
+        </a>
+        <a href="category.html?type=phat-trien" class="category-card cat-green">
+            <div class="cat-icon">📗</div>
+            <div class="cat-name">Phát Triển Bản Thân</div>
+        </a>
+        <a href="category.html?type=tam-ly" class="category-card cat-pink">
+            <div class="cat-icon">📕</div>
+            <div class="cat-name">Tâm Lý</div>
+        </a>
+        <a href="category.html?type=van-hoc" class="category-card cat-purple">
+            <div class="cat-icon">📔</div>
+            <div class="cat-name">Văn Học</div>
+        </a>
+        <a href="category.html?type=thieu-nhi" class="category-card cat-orange">
+            <div class="cat-icon">🧒</div>
+            <div class="cat-name">Thiếu Nhi</div>
+        </a>
+    </div>
+</section>
+
 <section class="book-section">
     <h2 id="category-title">Danh mục</h2>
     <div id="category-grid" class="book-grid"></div>
@@ -130,7 +161,7 @@
         </div>
     </div>
 
-    <p class="copyright">© 2025 BookStore. All rights reserved.</p>
+    <p class="copyright">© 2026 BookStore. All rights reserved.</p>
 </footer>
 
 <script src="category.js"></script>
@@ -154,34 +185,6 @@
 
 
     document.addEventListener("DOMContentLoaded", () => {
-        // ... (Logic menu giữ nguyên)
-
-        const menuBtn = document.getElementById("menu-btn");
-        const megaMenu = document.getElementById("mega-menu");
-        const overlay = document.getElementById("menu-overlay");
-
-        menuBtn.onclick = () => {
-            megaMenu.classList.add("active");
-            overlay.style.display = "block";
-        };
-
-        overlay.addEventListener("click", () => {
-            megaMenu.classList.remove("active");
-            overlay.style.display = "none";
-        });
-
-        document.getElementById("close-menu-btn").onclick = () => {
-            megaMenu.classList.remove("active");
-            overlay.style.display = "none";
-        };
-
-        megaMenu.querySelectorAll("a").forEach(link => {
-            link.onclick = () => {
-                 megaMenu.classList.remove("active");
-                 overlay.style.display = "none";
-            };
-        });
-        
         // 🚀 Gọi hàm cập nhật số lượng khi trang load
         updateCartCount(); 
         
@@ -212,6 +215,6 @@
         });
     });
 </script>
-<script src="../common/search.js"></script>
+<script src="../Common/search.js"></script>
 </body>
 </html>

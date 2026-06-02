@@ -140,7 +140,8 @@ document.addEventListener("DOMContentLoaded", () => {
             const validVouchers = {
                 "SAVE10": 50000,
                 "SAVE20": 100000,
-                "WELCOME": 30000
+                "WELCOME": 30000,
+                "DONHE2026":30000
             };
 
             if (validVouchers[code]) {

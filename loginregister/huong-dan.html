@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hướng Dẫn Đăng Nhập</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a4fff 0%, #667eea 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .guide-container {
+      background: white;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    h1 { color: #0a4fff; margin-bottom: 30px; }
+    .section {
+      margin: 30px 0;
+      padding: 20px;
+      border-left: 4px solid #0a4fff;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    .option {
+      padding: 15px;
+      margin: 10px 0;
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    .option:hover {
+      border-color: #0a4fff;
+      box-shadow: 0 4px 12px rgba(10, 79, 255, 0.2);
+    }
+    .option h3 {
+      margin: 0 0 10px 0;
+      color: #0a4fff;
+    }
+    .code {
+      background: #1a1a1a;
+      color: #4caf50;
+      padding: 12px;
+      border-radius: 6px;
+      font-family: monospace;
+      margin: 10px 0;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      padding: 12px 20px;
+      background: linear-gradient(135deg, #0a4fff, #0333cc);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(10, 79, 255, 0.35);
+    }
+    .btn-register {
+      background: linear-gradient(135deg, #ff9800, #ff8c00);
+    }
+    .check {
+      color: #4caf50;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="guide-container">
+    <h1>📖 Hướng Dẫn Đăng Nhập & Đăng Ký</h1>
+    
+    <div class="section">
+      <h2>✅ Hệ Thống Đã Sẵn Sàng</h2>
+      <p>Website sử dụng <strong>Demo Mode</strong> - tất cả tài khoản được lưu trên trình duyệt của bạn.</p>
+      <p>✔️ Không cần server | ✔️ Không cần internet | ✔️ Tài khoản đã có sẵn</p>
+    </div>
+
+    <div class="section">
+      <h2>🎯 Cách 1: Dùng Tài Khoản Demo</h2>
+      <div class="option">
+        <h3>👤 Tên đăng nhập (Username)</h3>
+        <div class="code">admin</div>
+        
+        <h3>🔑 Mật khẩu (Password)</h3>
+        <div class="code">123456</div>
+        
+        <p><strong>Cách dùng:</strong></p>
+        <ol>
+          <li>Mở trang <strong>Đăng nhập</strong></li>
+          <li>Nhập: <code>admin</code></li>
+          <li>Nhập: <code>123456</code></li>
+          <li>Nhấn "Đăng nhập"</li>
+        </ol>
+        
+        <div class="button-group">
+          <a href="login.html" class="btn">Đến Trang Đăng Nhập</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🆕 Cách 2: Tạo Tài Khoản Mới</h2>
+      <div class="option">
+        <h3>📝 Đăng Ký Tài Khoản</h3>
+        <p>Bạn có thể tạo tài khoản riêng:</p>
+        
+        <ol>
+          <li>Mở trang <strong>Đăng ký</strong></li>
+          <li>Nhập <strong>tên người dùng</strong> (không trùng)</li>
+          <li>Nhập <strong>email</strong> (hợp lệ)</li>
+          <li>Nhập <strong>mật khẩu</strong> (6+ ký tự)</li>
+          <li>Xác nhận mật khẩu</li>
+          <li>Nhấn "Đăng ký"</li>
+          <li>Đăng nhập bằng tài khoản vừa tạo</li>
+        </ol>
+        
+        <div class="button-group">
+          <a href="register.html" class="btn btn-register">Đến Trang Đăng Ký</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🔑 Cách 3: Quên Mật Khẩu</h2>
+      <div class="option">
+        <h3>🆘 Khôi Phục Mật Khẩu</h3>
+        <p>Nếu quên mật khẩu:</p>
+        
+        <ol>
+          <li>Vào trang <strong>Quên mật khẩu</strong></li>
+          <li>Nhập <strong>tên đăng nhập</strong></li>
+          <li>Nhấn "Gửi OTP"</li>
+          <li>Sao chép OTP demo được hiển thị</li>
+          <li>Nhập OTP + mật khẩu mới</li>
+          <li>Nhấn "Xác nhận"</li>
+          <li>Đăng nhập lại bằng mật khẩu mới</li>
+        </ol>
+        
+        <div class="button-group">
+          <a href="forgot.html" class="btn">Quên Mật Khẩu</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>⚠️ Sự Cố & Giải Pháp</h2>
+      <div class="option">
+        <h3>❌ "Không thể kết nối server" + Thông báo demo</h3>
+        <p><strong>Nguyên nhân:</strong> Username không tồn tại hoặc mật khẩu sai</p>
+        <p><strong>Giải pháp:</strong></p>
+        <ul>
+          <li>Dùng <code>admin</code> / <code>123456</code></li>
+          <li>Hoặc tạo tài khoản mới ở trang Đăng ký</li>
+          <li>Kiểm tra kỹ khi nhập username</li>
+        </ul>
+      </div>
+
+      <div class="option">
+        <h3>🔄 Muốn xóa tất cả tài khoản</h3>
+        <p><strong>Cách làm:</strong></p>
+        <ol>
+          <li>Mở DevTools (F12)</li>
+          <li>Tab "Application" → "Local Storage"</li>
+          <li>Xóa entry <code>demo_users</code></li>
+          <li>Refresh trang</li>
+          <li>Tài khoản demo sẽ được tạo lại</li>
+        </ol>
+      </div>
+
+      <div class="option">
+        <h3>📱 Tài khoản không lưu sau khi đóng browser</h3>
+        <p><strong>Đây là bình thường!</strong> localStorage sẽ xóa khi xóa cache.</p>
+        <p>Để lưu vĩnh viễn, cần server backend thực.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📊 Kiểm Tra & Debug</h2>
+      <div class="option">
+        <p>Để kiểm tra tài khoản được lưu:</p>
+        <ol>
+          <li>Mở DevTools (F12)</li>
+          <li>Tab "Application" → "Local Storage"</li>
+          <li>Tìm key <code>demo_users</code></li>
+          <li>Xem danh sách tài khoản được lưu</li>
+        </ol>
+        
+        <div class="button-group">
+          <a href="test-auth.html" class="btn">Kiểm Tra Hệ Thống</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🎉 Tóm Tắt</h2>
+      <p><strong>Tài khoản demo mặc định:</strong></p>
+      <div class="code">
+Username: admin
+Password: 123456
+      </div>
+      
+      <p style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; color: #2e7d32;">
+        ✅ Bây giờ bạn có thể đăng nhập và khám phá website!
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>
